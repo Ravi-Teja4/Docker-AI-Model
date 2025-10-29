@@ -1,0 +1,40 @@
+How to Run Docker Model Runner on Ubuntu 24.04
+
+Lets Get started with then, I am using My AWS account and created an simple Ubuntu 24.04 server with my key pair to SSH
+
+Let’s SSH into your server
+Once SSH into server , Run our as usual command
+
+1. sudo apt update && sudo apt upgrade -y
+2. Lets run commands to install Docker Engine
+   # Add Docker's official GPG key:
+	sudo apt-get update
+	sudo apt-get install ca-certificates curl
+	sudo install -m 0755 -d /etc/apt/keyrings
+	sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+	sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+   # Add the repository to Apt sources:
+	echo \
+  	"deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  	$(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+  	sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+	sudo apt-get update
+3. Install the Docker packages
+	sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+4. Login to docker using your HUB creds
+	docker login
+5. DMR is available as a package. To install it, run:
+	sudo apt-get update
+	sudo apt-get install docker-model-plugin -y
+6. Check DMR version
+	docker model version
+	docker model --help # for available commands
+7. Pull a model and run it
+	docker model run ai/smollm2
+8. Docker ai Started
+	Ask questions and learn something new from your own model , owned by Docker
+
+***************************************************************************************************************************************
+
+
